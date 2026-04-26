@@ -3,39 +3,42 @@ import { info } from "@/content";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<section class="relative min-h-screen flex items-center overflow-hidden bg-wenge">
-  <!-- bg фото интерьера -->
-  <div class="absolute inset-0">
-    <img
-      src={`${base}/images/interior-3.jpg`}
-      alt=""
-      class="w-full h-full object-cover object-center"
-      loading="eager"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-wenge/70 via-wenge/60 to-wenge/90"></div>
-  </div>
+<section
+  class="relative min-h-screen flex items-center overflow-hidden bg-wenge hero-parallax"
+  style={`background-image: url('${base}/images/interior-3.jpg');`}
+>
+  <!-- grain + dark overlay -->
+  <div class="absolute inset-0 hero-overlay"></div>
 
-  <div class="relative container-x py-36 md:py-44">
-    <div class="max-w-2xl">
-      <p class="text-teal text-xs uppercase tracking-[0.3em] mb-6 font-medium">
+  <div class="relative container-x py-36 md:py-44 z-10">
+    <div class="max-w-3xl">
+      <p class="reveal text-teal text-xs uppercase tracking-[0.3em] mb-6 font-medium">
         Орехово-Зуево · ул. Ленина, 84
       </p>
-      <h1 class="font-display text-6xl md:text-8xl text-white leading-none mb-4">
+      <h1 class="reveal reveal-delay-1 text-white leading-none mb-4">
         Мельник
       </h1>
-      <p class="font-display text-2xl md:text-3xl text-teal italic mb-8">
+
+      <!-- decorative line -->
+      <div class="reveal reveal-delay-2 flex items-center gap-4 mb-5 max-w-xs">
+        <div class="flex-1 h-px bg-teal opacity-60"></div>
+        <div class="w-2 h-2 rotate-45 bg-teal opacity-70 flex-none"></div>
+        <div class="flex-1 h-px bg-teal opacity-60"></div>
+      </div>
+
+      <p class="reveal reveal-delay-2 font-display text-2xl md:text-3xl text-teal italic mb-6">
         Там, где вкусно!
       </p>
-      <p class="text-white/75 text-lg leading-relaxed max-w-xl mb-10">
+      <p class="reveal reveal-delay-3 text-white/75 text-lg leading-relaxed max-w-xl mb-10">
         Уютное кафе с авторской кухней, живым интерьером и настоящей домашней
         атмосферой. Мясо и рыба на мангале, паста, доставка по городу.
       </p>
-      <div class="flex flex-col sm:flex-row gap-3">
+      <div class="reveal reveal-delay-4 flex flex-col sm:flex-row gap-3">
         <a
           href={info.tgOrder}
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-teal text-white font-medium hover:bg-teal-dark transition text-base"
+          class="hero-btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 font-medium text-base"
         >
           Заказать или забронировать
           <span>→</span>
@@ -47,16 +50,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           Смотреть меню
         </a>
       </div>
-      <p class="text-white/50 text-sm mt-5">
+      <p class="reveal text-white/50 text-sm mt-5">
         Средний счёт: {info.avgCheck} · {info.hours}
       </p>
     </div>
   </div>
 
-  <!-- стрелка вниз -->
+  <!-- arrow -->
   <a
     href="#menu"
-    class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 hover:text-teal transition animate-bounce"
+    class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 hover:text-teal transition animate-bounce z-10"
     aria-label="Вниз"
   >
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -64,3 +67,46 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </svg>
   </a>
 </section>
+
+<style>
+.hero-parallax {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Grain texture overlay via SVG data-uri */
+.hero-overlay {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(to bottom, rgba(44,31,20,0.65) 0%, rgba(44,31,20,0.55) 40%, rgba(44,31,20,0.88) 100%);
+}
+
+/* diagonal clip at bottom */
+section {
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  padding-bottom: 8%;
+}
+
+/* Hero CTA button with fill-on-hover */
+.hero-btn-primary {
+  position: relative;
+  color: white;
+  border: 1px solid var(--color-teal);
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+.hero-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-teal);
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+.hero-btn-primary:hover::before {
+  background: var(--color-teal-dark);
+}
+</style>

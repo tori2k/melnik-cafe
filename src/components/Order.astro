@@ -2,22 +2,38 @@
 import { info, features } from "@/content";
 ---
 
-<section id="order" class="py-24 md:py-32 bg-teal text-white">
-  <div class="container-x">
+<section id="order" class="py-24 md:py-32 relative overflow-hidden" style="background: var(--color-wenge); color: white;">
+  <!-- decorative windmill SVG -->
+  <div class="order-windmill" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <!-- hub -->
+      <circle cx="100" cy="100" r="10"/>
+      <!-- blade 1: up -->
+      <path d="M95 90 C85 60 70 20 100 10 C105 30 110 60 105 90 Z"/>
+      <!-- blade 2: right -->
+      <path d="M110 95 C140 85 180 70 190 100 C170 105 140 110 110 105 Z"/>
+      <!-- blade 3: down -->
+      <path d="M105 110 C115 140 130 180 100 190 C95 170 90 140 95 110 Z"/>
+      <!-- blade 4: left -->
+      <path d="M90 105 C60 115 20 130 10 100 C30 95 60 90 90 95 Z"/>
+    </svg>
+  </div>
+
+  <div class="container-x relative z-10">
     <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
       <div>
-        <p class="text-teal-light/70 text-xs uppercase tracking-[0.3em] font-medium mb-5">
+        <p class="reveal text-white/50 text-xs uppercase tracking-[0.3em] font-medium mb-5">
           Заказать / Забронировать
         </p>
-        <h2 class="font-display text-5xl md:text-6xl leading-tight mb-6">
+        <h2 class="reveal reveal-delay-1 text-5xl md:text-6xl leading-tight mb-6 text-white">
           Доставка, навынос или бронь стола
         </h2>
-        <p class="text-white/80 text-lg leading-relaxed mb-8">
+        <p class="reveal reveal-delay-2 text-white/70 text-lg mb-8">
           Принимаем заказы и бронирование через Telegram — быстро и удобно.
           Или позвоните напрямую.
         </p>
 
-        <div class="flex flex-wrap gap-3 mb-10">
+        <div class="reveal reveal-delay-2 flex flex-wrap gap-3 mb-10">
           {features.map(f => (
             <span class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 text-sm border border-white/20">
               <span>{f.icon}</span> {f.label}
@@ -25,19 +41,20 @@ import { info, features } from "@/content";
           ))}
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3">
+        <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-3">
           <a
             href={info.tgOrder}
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-teal-dark font-semibold hover:bg-cream transition text-base"
+            class="order-btn inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold text-base text-wenge"
+            style="background: white;"
           >
             Открыть в Telegram
             <span>→</span>
           </a>
           <a
             href={info.phoneHref}
-            class="inline-flex items-center justify-center px-8 py-4 border border-white/40 hover:border-white transition text-base tabular-nums"
+            class="order-btn-outline inline-flex items-center justify-center px-8 py-4 text-base tabular-nums text-white"
           >
             {info.phone}
           </a>
@@ -50,12 +67,13 @@ import { info, features } from "@/content";
           { icon: "📍", title: "Адрес", text: info.address },
           { icon: "💳", title: "Средний счёт", text: info.avgCheck + " ₽" },
           { icon: "🛵", title: "Доставка", text: "По городу — уточняйте при заказе" },
-        ].map(item => (
-          <div class="flex gap-4 p-5 bg-white/10 border border-white/15">
+        ].map((item, i) => (
+          <div class:list={["reveal", i > 0 ? `reveal-delay-${Math.min(i, 3)}` : ""]}
+            style="display: flex; gap: 1rem; padding: 1.25rem; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);">
             <span class="text-2xl flex-none">{item.icon}</span>
             <div>
-              <div class="font-medium mb-1">{item.title}</div>
-              <div class="text-white/75 text-sm">{item.text}</div>
+              <div class="font-medium mb-1 text-white">{item.title}</div>
+              <div class="text-white/70 text-sm">{item.text}</div>
             </div>
           </div>
         ))}
@@ -63,3 +81,50 @@ import { info, features } from "@/content";
     </div>
   </div>
 </section>
+
+<style>
+.order-windmill {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 480px;
+  height: 480px;
+  color: white;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* Animated border on outline button */
+.order-btn-outline {
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.35);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+.order-btn-outline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid white;
+  opacity: 0;
+  transform: scaleX(0.6) scaleY(0.5);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.order-btn-outline:hover {
+  border-color: white;
+}
+.order-btn-outline:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Subtle hover lift on telegram button */
+.order-btn {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.order-btn:hover {
+  background: var(--color-teal-light) !important;
+  transform: translateY(-1px);
+}
+</style>

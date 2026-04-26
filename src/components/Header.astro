@@ -9,21 +9,48 @@ const nav = [
 ];
 ---
 
-<header class="absolute top-0 left-0 right-0 z-30">
+<header id="site-header" class="fixed top-0 left-0 right-0 z-30 transition-all duration-300">
   <div class="container-x flex items-center justify-between py-5">
     <a href={base || "/"} class="flex items-center gap-3">
       <img src={`${base}/images/logo.png`} alt="Кафе Мельник" class="h-12 w-auto" />
     </a>
-    <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-white/90">
+    <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-white/90" id="header-nav">
       {nav.map(l => (
-        <a href={l.href} class="hover:text-teal-light transition">{l.label}</a>
+        <a href={l.href} class="header-link hover:text-teal-light transition">{l.label}</a>
       ))}
     </nav>
     <a
       href={info.phoneHref}
+      id="header-phone"
       class="hidden md:inline-block text-sm text-white/90 hover:text-teal-light transition tabular-nums"
     >
       {info.phone}
     </a>
   </div>
 </header>
+
+<script>
+  const header = document.getElementById("site-header")!;
+  const nav = document.getElementById("header-nav")!;
+  const phone = document.getElementById("header-phone")!;
+
+  function updateHeader() {
+    const scrolled = window.scrollY > 80;
+    if (scrolled) {
+      header.style.background = "rgba(44,31,20,0.95)";
+      header.style.backdropFilter = "blur(12px)";
+      header.style.boxShadow = "0 1px 24px rgba(0,0,0,0.25)";
+      nav.style.color = "rgba(255,255,255,0.9)";
+      phone.style.color = "rgba(255,255,255,0.9)";
+    } else {
+      header.style.background = "transparent";
+      header.style.backdropFilter = "none";
+      header.style.boxShadow = "none";
+      nav.style.color = "";
+      phone.style.color = "";
+    }
+  }
+
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+</script>

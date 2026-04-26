@@ -27,6 +27,20 @@ body {
 
 .font-display { font-family: var(--font-display); }
 
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+h1 {
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+p {
+  line-height: 1.75;
+}
+
 .container-x {
   max-width: 72rem;
   margin-inline: auto;
@@ -34,4 +48,52 @@ body {
 }
 @media (min-width: 768px) {
   .container-x { padding-inline: 2rem; }
+}
+
+/* ─── Reveal on scroll ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── Decorative divider ─── */
+.divider-diamond {
+  position: relative;
+  border: none;
+  height: 1px;
+  background: transparent;
+  margin: 1.5rem auto;
+  width: 200px;
+}
+.divider-diamond::before,
+.divider-diamond::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  background: var(--color-teal);
+  opacity: 0.6;
+  width: calc(50% - 10px);
+}
+.divider-diamond::before { left: 0; }
+.divider-diamond::after  { right: 0; }
+/* diamond centre via box-shadow */
+.divider-diamond .diamond {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--color-teal);
+  transform: translate(-50%, -50%) rotate(45deg);
+  opacity: 0.7;
 }
