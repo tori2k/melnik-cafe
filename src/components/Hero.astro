@@ -1,0 +1,66 @@
+---
+import { info } from "@/content";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<section class="relative min-h-screen flex items-center overflow-hidden bg-wenge">
+  <!-- bg фото интерьера -->
+  <div class="absolute inset-0">
+    <img
+      src={`${base}/images/interior-3.jpg`}
+      alt=""
+      class="w-full h-full object-cover object-center"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-wenge/70 via-wenge/60 to-wenge/90"></div>
+  </div>
+
+  <div class="relative container-x py-36 md:py-44">
+    <div class="max-w-2xl">
+      <p class="text-teal text-xs uppercase tracking-[0.3em] mb-6 font-medium">
+        Орехово-Зуево · ул. Ленина, 84
+      </p>
+      <h1 class="font-display text-6xl md:text-8xl text-white leading-none mb-4">
+        Мельник
+      </h1>
+      <p class="font-display text-2xl md:text-3xl text-teal italic mb-8">
+        Там, где вкусно!
+      </p>
+      <p class="text-white/75 text-lg leading-relaxed max-w-xl mb-10">
+        Уютное кафе с авторской кухней, живым интерьером и настоящей домашней
+        атмосферой. Мясо и рыба на мангале, паста, доставка по городу.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          href={info.tgOrder}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-teal text-white font-medium hover:bg-teal-dark transition text-base"
+        >
+          Заказать или забронировать
+          <span>→</span>
+        </a>
+        <a
+          href="#menu"
+          class="inline-flex items-center justify-center px-8 py-4 border border-white/30 text-white hover:border-teal hover:text-teal transition text-base"
+        >
+          Смотреть меню
+        </a>
+      </div>
+      <p class="text-white/50 text-sm mt-5">
+        Средний счёт: {info.avgCheck} · {info.hours}
+      </p>
+    </div>
+  </div>
+
+  <!-- стрелка вниз -->
+  <a
+    href="#menu"
+    class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 hover:text-teal transition animate-bounce"
+    aria-label="Вниз"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </a>
+</section>

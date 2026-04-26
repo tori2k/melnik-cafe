@@ -1,0 +1,65 @@
+---
+import { info, features } from "@/content";
+---
+
+<section id="order" class="py-24 md:py-32 bg-teal text-white">
+  <div class="container-x">
+    <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+      <div>
+        <p class="text-teal-light/70 text-xs uppercase tracking-[0.3em] font-medium mb-5">
+          Заказать / Забронировать
+        </p>
+        <h2 class="font-display text-5xl md:text-6xl leading-tight mb-6">
+          Доставка, навынос или бронь стола
+        </h2>
+        <p class="text-white/80 text-lg leading-relaxed mb-8">
+          Принимаем заказы и бронирование через Telegram — быстро и удобно.
+          Или позвоните напрямую.
+        </p>
+
+        <div class="flex flex-wrap gap-3 mb-10">
+          {features.map(f => (
+            <span class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 text-sm border border-white/20">
+              <span>{f.icon}</span> {f.label}
+            </span>
+          ))}
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href={info.tgOrder}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-teal-dark font-semibold hover:bg-cream transition text-base"
+          >
+            Открыть в Telegram
+            <span>→</span>
+          </a>
+          <a
+            href={info.phoneHref}
+            class="inline-flex items-center justify-center px-8 py-4 border border-white/40 hover:border-white transition text-base tabular-nums"
+          >
+            {info.phone}
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        {[
+          { icon: "🕐", title: "Часы работы", text: info.hours },
+          { icon: "📍", title: "Адрес", text: info.address },
+          { icon: "💳", title: "Средний счёт", text: info.avgCheck + " ₽" },
+          { icon: "🛵", title: "Доставка", text: "По городу — уточняйте при заказе" },
+        ].map(item => (
+          <div class="flex gap-4 p-5 bg-white/10 border border-white/15">
+            <span class="text-2xl flex-none">{item.icon}</span>
+            <div>
+              <div class="font-medium mb-1">{item.title}</div>
+              <div class="text-white/75 text-sm">{item.text}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

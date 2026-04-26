@@ -1,0 +1,22 @@
+---
+import "@/styles/global.css";
+interface Props { title?: string; description?: string; }
+const {
+  title = "Кафе Мельник — Орехово-Зуево",
+  description = "Уютное кафе в Орехово-Зуево. Европейская и авторская кухня, живая атмосфера, доставка и еда навынос. Ул. Ленина, 84.",
+} = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.svg`.replace(/\/+/g,"/")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body><slot /></body>
+</html>

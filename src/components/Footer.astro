@@ -1,0 +1,23 @@
+---
+import { info } from "@/content";
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="bg-wenge text-white/60">
+  <div class="container-x py-10 flex flex-col md:flex-row gap-6 justify-between items-start md:items-center text-sm">
+    <div>
+      <div class="text-white font-display text-2xl mb-1">Мельник</div>
+      <div>{info.address}</div>
+      <div class="mt-1">{info.hours}</div>
+    </div>
+    <div class="flex flex-col gap-2 text-right">
+      <a href={info.phoneHref} class="text-white hover:text-teal transition tabular-nums">{info.phone}</a>
+      <a href={info.tgOrder} target="_blank" rel="noopener" class="hover:text-teal transition">Telegram</a>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x py-4 text-xs text-white/30">
+      © {year} · Кафе Мельник, Орехово-Зуево
+    </div>
+  </div>
+</footer>
